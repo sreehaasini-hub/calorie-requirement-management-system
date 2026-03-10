@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calorie Requirement Management System</title>
+
+<style>
+
+/*
+CO2: CSS STYLING & LAYOUT
+
+CSS is used to design the user interface of the system.
+It controls layout, colors, spacing, cards, gallery grid,
+buttons and responsive behavior for mobile screens.
+*/
+
+/* ---------- THEME ---------- */
+
+:root{
+--primary:#2563eb;
+--bg:#f1f5f9;
+--card:#ffffff;
+--dark:#0f172a;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+body{
+background:var(--bg);
+color:var(--dark);
+}
+
+/* ---------- NAVBAR ---------- */
+
+nav{
+background:var(--primary);
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+}
+
+nav ul{
+display:flex;
+gap:20px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+}
+
+/* ---------- HERO ---------- */
+
+.hero{
+height:350px;
+background:url("https://images.unsplash.com/photo-1554284126-aa88f22d8b74") center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:38px;
+font-weight:bold;
+}
+
+/* ---------- CONTAINER ---------- */
+
+.container{
+width:90%;
+max-width:1100px;
+margin:auto;
+padding:40px 0;
+}
+
+/* ---------- GRID ---------- */
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+}
+
+/* ---------- CARD ---------- */
+
+.card{
+background:var(--card);
+padding:25px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* ---------- FORM ---------- */
+
+form{
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+input,select{
+padding:10px;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+/* ---------- BUTTON ---------- */
+
+button{
+padding:12px;
+border:none;
+background:var(--primary);
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1e40af;
+}
+
+/* ---------- RESULT ---------- */
+
+.result{
+margin-top:15px;
+font-size:18px;
+font-weight:bold;
+line-height:1.8;
+}
+
+/* ---------- GALLERY ---------- */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-top:40px;
+}
+
+.gallery img{
+width:100%;
+border-radius:8px;
+}
+
+/* ---------- FOOTER ---------- */
+
+footer{
+text-align:center;
+padding:20px;
+margin-top:40px;
+background:#e2e8f0;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(max-width:768px){
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.gallery{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!--
+CO1: INTERNET FUNDAMENTALS
+
+HTML structures the web application. 
+It organizes elements such as navigation bar,
+hero banner, calorie calculator form, gallery,
+and footer to create a complete web interface
+accessible through a browser.
+-->
+
+<!-- NAVBAR -->
+
+<nav>
+
+<h2>Calorie Manager</h2>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Calculator</a></li>
+<li><a href="#">Gallery</a></li>
+</ul>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+Healthy Life Starts Here
+
+</section>
+
+
+<!-- MAIN -->
+
+<main class="container">
+
+<section class="grid">
+
+<!-- CALCULATOR -->
+
+<div class="card">
+
+<h3>Calorie Calculator</h3>
+
+<!--
+User Input Section:
+This form collects health information such as
+age, weight, height, gender and activity level.
+The goal option allows the user to choose whether
+they want to lose, maintain, or gain weight.
+-->
+
+<form id="calorieForm">
+
+<label>Age</label>
+<input type="number" id="age" required>
+
+<label>Weight (kg)</label>
+<input type="number" id="weight" required>
+
+<label>Height (cm)</label>
+<input type="number" id="height" required>
+
+<label>Gender</label>
+
+<select id="gender">
+<option value="male">Male</option>
+<option value="female">Female</option>
+</select>
+
+<label>Activity Level</label>
+
+<select id="activity">
+<option value="1.2">Sedentary</option>
+<option value="1.375">Light Exercise</option>
+<option value="1.55">Moderate Exercise</option>
+<option value="1.725">Heavy Exercise</option>
+</select>
+
+<!-- GOAL SELECTION -->
+
+<label>Goal</label>
+
+<select id="goal">
+<option value="maintain">⚖ Maintain Weight</option>
+<option value="loss">🔥 Weight Loss</option>
+<option value="gain">💪 Weight Gain</option>
+</select>
+
+<button type="submit">Calculate</button>
+
+</form>
+
+<p class="result" id="result"></p>
+
+</div>
+
+
+<!-- HEALTH TIPS -->
+
+<div class="card">
+
+<h3>Health Tips</h3>
+
+<ul>
+<li>Drink plenty of water daily.</li>
+<li>Eat protein rich foods.</li>
+<li>Exercise regularly.</li>
+<li>Maintain balanced diet.</li>
+</ul>
+
+</div>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section>
+
+<h2 style="margin-top:40px;">Healthy Lifestyle Gallery</h2>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061">
+<img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd">
+<img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71">
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>Calorie Requirement Management System</p>
+
+</footer>
+
+
+<script>
+
+/*
+CO3: JAVASCRIPT PROGRAMMING
+
+JavaScript provides the logic of the system.
+It reads user input, performs calorie calculations,
+and displays personalized results.
+*/
+
+/* FORM EVENT LISTENER */
+
+document.getElementById("calorieForm")
+.addEventListener("submit",function(e){
+
+/*
+Event Handling:
+preventDefault() stops the page from refreshing
+so results can appear instantly.
+*/
+
+e.preventDefault()
+
+/*
+CO4: DOM MANIPULATION
+
+getElementById() is used to access form input values
+directly from the webpage.
+*/
+
+let age=parseInt(document.getElementById("age").value)
+let weight=parseFloat(document.getElementById("weight").value)
+let height=parseFloat(document.getElementById("height").value)
+let gender=document.getElementById("gender").value
+let activity=parseFloat(document.getElementById("activity").value)
+let goal=document.getElementById("goal").value
+
+let bmr
+
+/* BMR CALCULATION (Mifflin-St Jeor Formula) */
+
+if(gender==="male"){
+bmr=10*weight + 6.25*height - 5*age + 5
+}
+else{
+bmr=10*weight + 6.25*height - 5*age - 161
+}
+
+/* DAILY MAINTENANCE CALORIES */
+
+let maintain=Math.round(bmr*activity)
+
+let finalCalories
+
+/* GOAL BASED CALORIE ADJUSTMENT */
+
+if(goal==="loss"){
+finalCalories=maintain-500
+}
+else if(goal==="gain"){
+finalCalories=maintain+500
+}
+else{
+finalCalories=maintain
+}
+
+/*
+Dynamic Output:
+innerHTML updates the webpage with calculated results
+without reloading the page.
+*/
+
+document.getElementById("result").innerHTML=
+
+"Recommended Calories: "+finalCalories+" kcal/day"
+
+})
+
+</script>
+
+</body>
+</html>
